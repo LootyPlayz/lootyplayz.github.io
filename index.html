@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>LootyOS - The Future of Computing</title>
+  <style>
+    :root {
+      --primary: #00ff9d;
+      --dark: #0a0a0a;
+      --gray: #1a1a1a;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: var(--dark);
+      color: white;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+    }
+    .hero {
+      height: 100vh;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at center, rgba(0,255,157,0.08) 0%, transparent 70%);
+    }
+    .hero-content {
+      max-width: 900px;
+      padding: 0 20px;
+      z-index: 2;
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(90deg, #00ff9d, #00cc7a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.4rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+    }
+    .cta-button {
+      background: var(--primary);
+      color: black;
+      padding: 16px 40px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .cta-button:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,255,157,0.3);
+    }
+    section {
+      padding: 100px 5%;
+    }
+    .section-title {
+      text-align: center;
+      font-size: 3rem;
+      margin-bottom: 3rem;
+      color: var(--primary);
+    }
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .feature-card {
+      background: var(--gray);
+      padding: 2.5rem;
+      border-radius: 20px;
+      transition: transform 0.3s;
+    }
+    .feature-card:hover {
+      transform: translateY(-15px);
+    }
+    .feature-card h3 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-size: 1.6rem;
+    }
+    .coming-soon {
+      background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+      text-align: center;
+    }
+    .screenshot {
+      max-width: 100%;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      border: 1px solid #333;
+    }
+    footer {
+      background: #050505;
+      text-align: center;
+      padding: 3rem;
+    }
+    .badge {
+      display: inline-block;
+      background: #00ff9d;
+      color: black;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo">LootyOS</div>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#coming-soon">Coming Soon</a>
+      <a href="#">Community</a>
+      <a href="#">Blog</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>LootyOS</h1>
+      <p>The lightweight, privacy-first, blazing-fast operating system<br>built to replace Windows and macOS</p>
+      <button class="cta-button" onclick="document.getElementById('coming-soon').scrollIntoView({behavior:'smooth'})">
+        Get Early Access
+      </button>
+      <p style="margin-top: 2rem; opacity: 0.7;">Launching in 2026 • Made for power users & freedom lovers</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <h2 class="section-title">Why LootyOS?</h2>
+    <div class="features">
+      <div class="feature-card">
+        <h3>⚡ Blazing Fast</h3>
+        <p>Boots in under 8 seconds. Apps launch instantly. Optimized for modern hardware and even older PCs.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🔒 Privacy First</h3>
+        <p>No telemetry. No data collection. No forced updates. Your computer belongs to you again.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🎨 Beautiful & Modern</h3>
+        <p>Clean, customizable interface with fluent design, dark mode by default, and stunning animations.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🛠️ Power User Friendly</h3>
+        <p>Built-in terminal, package manager, virtualization support, and full developer tools out of the box.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🌐 Compatible</h3>
+        <p>Run most Windows and Linux apps natively or through compatibility layers. Say goodbye to vendor lock-in.</p>
+      </div>
+      <div class="feature-card">
+        <h3>🚀 Future-Proof</h3>
+        <p>Built on modern foundations with excellent hardware support, AI integration, and security by design.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preview / Screenshot -->
+  <section class="coming-soon" id="coming-soon">
+    <h2 class="section-title">First Look at LootyOS</h2>
+    <img src="https://picsum.photos/id/1015/1200/700" alt="LootyOS Desktop" class="screenshot" style="margin-bottom: 40px;">
+    
+    <div style="margin-top: 50px;">
+      <span class="badge">Q3 2026 - Alpha Release</span>
+      <span class="badge">Q4 2026 - Public Beta</span>
+    </div>
+
+    <h2 style="margin: 60px 0 20px; font-size: 2.5rem;">Be the first to experience the future</h2>
+    <button class="cta-button" style="font-size: 1.3rem; padding: 18px 50px;">
+      Join the Waitlist → 
+    </button>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p style="font-size: 1.4rem; margin-bottom: 10px;">LootyOS</p>
+    <p>Made with ❤️ for those who want their PC back</p>
+    <p style="margin-top: 20px; opacity: 0.6;">
+      © 2026 LootyOS • All Rights Reserved • Not affiliated with Microsoft or Apple
+    </p>
+  </footer>
+
+</body>
+</html>
